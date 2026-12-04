@@ -5,13 +5,7 @@ import {
   Footer,
   Header,
 } from "./layout.jsx";
-import {
-  CartPage,
-  findProduct,
-  ProductPage,
-  ShopPage,
-  ThanksPage,
-} from "./shop/ShopPages.jsx";
+import { findProduct, ProductPage, ShopPage } from "./shop/ShopPages.jsx";
 
 const tvVideoIds = [
   "KkZ2wcqZOYI",
@@ -350,7 +344,7 @@ const staticSearchItems = [
     type: "page",
     title: "shop",
     subtitle: "PeaceLand Records shop",
-    text: "Buy records, tapes, and physical editions direct from PeaceLand Records.",
+    text: "Records, tapes, and physical editions from PeaceLand Records, sold through bandcamp.",
     href: "/shop",
   },
   {
@@ -1105,17 +1099,9 @@ export default function App() {
     return <ShopPage />;
   }
 
-  if (path === "/shop/thanks") {
-    return <ThanksPage />;
-  }
-
   if (path.startsWith("/shop/")) {
     const product = findProduct(path.slice("/shop/".length));
     if (product) return <ProductPage product={product} />;
-  }
-
-  if (path === "/cart") {
-    return <CartPage />;
   }
 
   if (path === "/catalog") {
