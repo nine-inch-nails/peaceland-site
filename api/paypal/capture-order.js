@@ -26,7 +26,9 @@ export default async function handler(req, res) {
     if (!pricedRegion || !country || addressRegion?.id !== pricedRegion.id) {
       const error = new HttpError(
         400,
-        `Your shipping address is in ${addressRegion ? addressRegion.label : "another region"}, but shipping was charged for ${pricedRegion ? pricedRegion.label : "a different region"}. Choose the right region in your cart and check out again. You have not been charged.`,
+        addressRegion
+          ? `Your shipping address is in ${addressRegion.label}, but shipping was charged for ${pricedRegion ? pricedRegion.label : "a different region"}. Choose the right region in your cart and check out again. You have not been charged.`
+          : `Sorry, we can't ship to that address yet. Email us and we'll sort out shipping. You have not been charged.`,
       );
       error.code = "SHIPPING_REGION_MISMATCH";
       throw error;

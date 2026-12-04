@@ -214,6 +214,7 @@ const pressReleases = [
 const releases = [
   {
     slug: "nujje",
+    catalogNumber: "PLR-001",
     date: "11.06.2026",
     artist: "Trip Shrubb",
     title: "NÜJJE!",
@@ -546,7 +547,10 @@ function CatalogPage() {
                 />
               </a>
 
-              <p className="mb-2 tabular-nums">{release.date}</p>
+              <p className="mb-2 tabular-nums">
+                {release.catalogNumber && `${release.catalogNumber} · `}
+                {release.date}
+              </p>
 
               <h2 className="mb-2 text-[18px] font-bold leading-tight">
                 <a
@@ -564,12 +568,20 @@ function CatalogPage() {
               <div className="flex items-center justify-between border-t border-black/40 pt-3 text-[13px]">
                 <span>{release.format}</span>
 
-                <a
-                  href={release.bandcamp}
-                  className="border-2 border-black px-3 py-1 text-[13px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
-                >
-                  bandcamp
-                </a>
+                <div className="flex gap-2">
+                  <a
+                    href={`/shop/${release.slug}`}
+                    className="border-2 border-black px-3 py-1 text-[13px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
+                  >
+                    buy
+                  </a>
+                  <a
+                    href={release.bandcamp}
+                    className="border-2 border-black px-3 py-1 text-[13px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
+                  >
+                    bandcamp
+                  </a>
+                </div>
               </div>
             </article>
           ))}

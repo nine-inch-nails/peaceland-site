@@ -66,6 +66,18 @@ function ShippingRates() {
           </li>
         ))}
       </ul>
+      {!shippingRegions.some((region) => region.countries === null) && (
+        <p className="mt-2">
+          Outside the US? Email{" "}
+          <a
+            href={`mailto:${contactEmail}`}
+            className="underline underline-offset-4"
+          >
+            {contactEmail}
+          </a>
+          .
+        </p>
+      )}
     </div>
   );
 }
@@ -260,8 +272,8 @@ export function ProductPage({ product }) {
             <div className="mt-8 border-t-2 border-black pt-5 text-[15px] leading-snug">
               <p className="mb-3 font-bold lowercase">tracklist</p>
               {product.tracklist.map((side) => (
-                <div key={side.side} className="mb-4">
-                  <p className="mb-1">{side.side}:</p>
+                <div key={side.side || "tracks"} className="mb-4">
+                  {side.side && <p className="mb-1">{side.side}:</p>}
                   <ol className="list-decimal pl-6">
                     {side.tracks.map((track) => (
                       <li key={track}>{track}</li>
@@ -352,7 +364,7 @@ function PayPalCheckout({ cart, onError }) {
           onShippingAddressChange: (data, actions) => {
             const country = data.shippingAddress?.countryCode;
             const region = regionForCountry(country);
-            if (region && region.id !== cartRef.current.region) {
+            if (!region || region.id !== cartRef.current.region) {
               return actions.reject(data.errors?.COUNTRY_ERROR);
             }
             return undefined;

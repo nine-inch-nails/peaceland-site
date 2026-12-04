@@ -16,7 +16,7 @@ export const products = [
     slug: "nujje",
     artist: "Trip Shrubb",
     title: "NÜJJE!",
-    catalogNumber: "", // e.g. "PLR001"
+    catalogNumber: "PLR-001",
     releaseDate: "Nov 6th 2026",
     image: "/nujje_cover.jpg",
     bandcamp: "https://peaceland.bandcamp.com/album/n-jje",
@@ -26,14 +26,24 @@ export const products = [
       "NÜJJE! is Trip Shrubb's reimagining of Neu!'s debut album: not a replica, not a restoration, but a record built from the feeling of encountering that music and carrying it somewhere else.",
       "Trip Shrubb is the project of Michael Beckett, whose work has previously appeared on Faitiche.",
     ],
-    // TODO: fill in the tracklist, e.g.
+    // One group per side; `side` is optional, e.g.
     // { side: "Side A", tracks: ["track one (3:32)", "track two (4:58)"] },
-    tracklist: [],
+    tracklist: [
+      {
+        tracks: [
+          "Gundagschmundag (7:31)",
+          "Bessoners Angebott (6:11)",
+          "Wittesei (5:21)",
+          "Inne Glücke (5:37)",
+          "Beueseland (5:51)",
+          "Leuwer Hanning (8:50)",
+        ],
+      },
+    ],
     // TODO: credits, one line each, e.g. "mastered by ..."
     credits: [],
-    // TODO: confirm formats and set prices (in cents).
     variants: [
-      { id: "nujje-lp", label: "LP", price: null, soldOut: false },
+      { id: "nujje-lp", label: "LP", price: 2500, soldOut: false },
     ],
   },
 ];
@@ -42,10 +52,10 @@ export const products = [
 // The buyer picks a region in the cart; PayPal checks that the
 // shipping address matches before taking payment.
 // `countries: null` means "every country not listed in another region".
-// TODO: set the rates (in cents).
+// To ship abroad, add e.g.:
+//   { id: "world", label: "Rest of world", countries: null, rate: 2500 },
 export const shippingRegions = [
-  { id: "us", label: "United States", countries: ["US"], rate: null },
-  { id: "world", label: "Rest of world", countries: null, rate: null },
+  { id: "us", label: "United States", countries: ["US"], rate: 1200 },
 ];
 
 export const maxQuantityPerItem = 10;
