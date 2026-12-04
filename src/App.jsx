@@ -153,13 +153,10 @@ const artists = [
 ];
 
 const pressReleases = [
-  // ============================================================
-  // ✏️  JOURNAL ENTRY: Trip Shrubb – NÜJJE!
-  // Fill in the fields marked "WRITE ME" below.
+  // Journal entry: Trip Shrubb – NÜJJE!
   //   text     → short blurb shown on the homepage / journal grid
-  //   lede     → one-line intro shown under the title on the entry page
+  //   lede     → optional one-line intro under the title on the entry page
   //   longText → the full entry; one string per paragraph
-  // ============================================================
   {
     date: "11.06.2026",
     title: "Trip Shrubb – NÜJJE!",
@@ -168,15 +165,17 @@ const pressReleases = [
     href: "/press/trip-shrubb-nujje",
     bandcamp: "https://peaceland.bandcamp.com/album/n-jje",
     format: "Journal",
-    text: "WRITE ME: short blurb for the homepage.",
-    lede: "WRITE ME: one-line intro.",
+    text: "Nüjje! is a reimagining of my copy of the first Neu! album....one of the few truly psychedelic artefacts in our home.",
     longText: [
-      "WRITE ME: first paragraph.",
-      "WRITE ME: second paragraph.",
-      // add more paragraphs as needed
+      "Nüjje! is a reimagining of my copy of the first Neu! album....one of the few truly psychedelic artefacts in our home. My copy came to me around 90/91, when the older boyfriend of a friend lent it to me because I was into The Velvet Underground and he thought I may dig it.",
+      "He was correct.",
+      "Judging by the state of the cover, the album had obviously been used in many a ritual by the time I got my hands on it. I can't remember what state the vinyl was in but now it has a ratio of around 50% surface noise to 50% music. I was about 18 years old at this point in time. I guess my first round of \"owning\" and using my copy lasted from when I received it until around 96/97. This is when I lent it to a younger cosmic adventurer who was heavily into acid and Hawkwind. He must have dug it because that was the last I saw of it, whilst the last I saw of him was in some bushes in a local park with a bow and arrow, on the hunt for whatever.",
+      "A few years later I heard a story that he had a big freak out whilst tripping and consequently burned all his vinyl. This I actually believed because at the time, it sadly made sense. So I spent a whole lot of years thinking that my copy of Neu! had been sacrificed during a massive bummer of a psychedelic ritual gone wrong and no longer existed.",
+      "Thankfully, the story I had heard wasn't true because many years, many kilometers, maybe even lives later, I'm guessing around 2005 or so, the Hawkwind guy send me a picture via MySpace of himself, dressed in full Taliban gear, holding my copy of Neu! with the words \"Want Back?\" written below. What a guy!",
+      "Nüjje! is dedicated to this rare and fine specimen of our race.",
+      "-Trip Shrubb",
     ],
   },
-  // ============================================================
   {
     date: "05.11.2026",
     title: "PeaceLand Records Launch",
