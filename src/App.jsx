@@ -49,18 +49,6 @@ const artists = [
     bio: "Killing Dante East",
   },
   {
-    name: "Saib",
-    location: "Casablanca, Morocco",
-    image: "saib_cover.png",
-    bio: "Killing Dante East",
-  },
-  {
-    name: "Siifu",
-    location: "Birmingham, AL",
-    image: "siifu_cover.png",
-    bio: "Killing Dante East",
-  },
-  {
     name: "Swarvy",
     location: "Los Angeles, CA",
     image: "swarvy-image.jpg",
