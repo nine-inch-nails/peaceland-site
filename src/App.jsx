@@ -321,6 +321,59 @@ const radioMixes = [
     synopsis:
       "A Cowboy Bebop-inspired transmission for Radio Al Haara: smoky jazz fragments, drifting city moods, beat-tape noir, and late-night space-western atmosphere.",
   },
+  {
+    date: "08.24.2026",
+    title: "Bumps Al Haara August 26",
+    artist: "w0rmw00d",
+    url: "https://on.soundcloud.com/yWptO5k9YXnPCR6dVL",
+    image: "/radio-bumps-al-haara.jpg",
+    synopsis:
+      "Adult Swim bumps are life: an hour of bump-length beats, run live through the 404.",
+  },
+  {
+    date: "09.21.2026",
+    title: "Summertime Chi",
+    artist: "w0rmw00d",
+    url: "https://on.soundcloud.com/Jz8AEnpkzNuZKoPoyc",
+    image: "/radio-summertime-chi.jpg",
+    synopsis:
+      "Summertime Chi for life: Chicago footwork and jookin energy alongside Savemoney, Pivot Gang, Noname, Chance, Vic Mensa, Saba, and Towkio.",
+  },
+  {
+    date: "10.28.2026",
+    title: "Human Error: Scarin’ The Hoes (Happy Halloween)",
+    artist: "w0rmw00d",
+    url: "https://on.soundcloud.com/b5KgRXMldyj6FwMqYL",
+    image: "/radio-scarin-the-hoes.jpg",
+    synopsis:
+      "The Halloween edition of Human Error on Radio Al Haara. We scarin’ the hoes.",
+  },
+  {
+    date: "11.13.2026",
+    title: "Gløu Radio 001",
+    artist: "w0rmw00d",
+    url: "https://on.soundcloud.com/DYrWGFeTlIDpXmX7xD",
+    image: "/radio-glou-001.jpg",
+    synopsis:
+      "A downtempo, lo-fi electronic set for Gløu Radio, moving from beat music through drum & bass and dubstep, with AshTreJinkins, Pink Siifu, and Mndsgn along the way.",
+  },
+  {
+    date: "11.15.2026",
+    title: "Gløu Radio: Reggae Mix",
+    artist: "w0rmw00d",
+    url: "https://on.soundcloud.com/3AAiv2YxAZRhxmKc8S",
+    image: "/radio-glou-reggae.jpg",
+    synopsis: "Dub and reggae transmissions on Gløu Radio.",
+  },
+  {
+    date: "11.25.2026",
+    title: "Human Error: Happy ThxGiving 2026",
+    artist: "w0rmw00d",
+    url: "https://on.soundcloud.com/AOfxeAfplzQXXu87zz",
+    image: "/radio-thxgiving-2026.jpg",
+    synopsis:
+      "A one-year anniversary Human Error: beats, loops, and lo-fi downtempo, a year on from the first BluntsGiving show.",
+  },
 ];
 
 const journalEntries = [...pressReleases];
@@ -600,9 +653,9 @@ function RadioPage() {
 
           <div className="text-[18px] leading-snug md:col-span-2">
             <p>
-              A running archive of Human Error transmissions for Radio Al Haara:
-              beat tapes, tribute sets, dusty jazz, private moods, and records
-              pulled for late-night listening.
+              A running archive of Human Error transmissions for Radio Al Haara,
+              plus sets for Gløu Radio: beat tapes, tribute sets, dusty jazz,
+              private moods, and records pulled for late-night listening.
             </p>
           </div>
         </section>
