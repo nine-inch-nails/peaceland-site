@@ -153,6 +153,29 @@ const artists = [
 ];
 
 const pressReleases = [
+  // Journal entry: Trip Shrubb – NÜJJE!
+  //   text     → short blurb shown on the homepage / journal grid
+  //   lede     → optional one-line intro under the title on the entry page
+  //   longText → the full entry; one string per paragraph
+  {
+    date: "11.06.2026",
+    title: "Trip Shrubb – NÜJJE!",
+    artist: "Trip Shrubb",
+    image: "/nujje_cover.jpg",
+    href: "/press/trip-shrubb-nujje",
+    bandcamp: "https://peaceland.bandcamp.com/album/n-jje",
+    format: "Journal",
+    text: "Nüjje! is a reimagining of my copy of the first Neu! album....one of the few truly psychedelic artefacts in our home.",
+    longText: [
+      "Nüjje! is a reimagining of my copy of the first Neu! album....one of the few truly psychedelic artefacts in our home. My copy came to me around 90/91, when the older boyfriend of a friend lent it to me because I was into The Velvet Underground and he thought I may dig it.",
+      "He was correct.",
+      "Judging by the state of the cover, the album had obviously been used in many a ritual by the time I got my hands on it. I can't remember what state the vinyl was in but now it has a ratio of around 50% surface noise to 50% music. I was about 18 years old at this point in time. I guess my first round of \"owning\" and using my copy lasted from when I received it until around 96/97. This is when I lent it to a younger cosmic adventurer who was heavily into acid and Hawkwind. He must have dug it because that was the last I saw of it, whilst the last I saw of him was in some bushes in a local park with a bow and arrow, on the hunt for whatever.",
+      "A few years later I heard a story that he had a big freak out whilst tripping and consequently burned all his vinyl. This I actually believed because at the time, it sadly made sense. So I spent a whole lot of years thinking that my copy of Neu! had been sacrificed during a massive bummer of a psychedelic ritual gone wrong and no longer existed.",
+      "Thankfully, the story I had heard wasn't true because many years, many kilometers, maybe even lives later, I'm guessing around 2005 or so, the Hawkwind guy sent me a picture via MySpace of himself, dressed in full Taliban gear, holding my copy of Neu! with the words \"Want Back?\" written below. What a guy!",
+      "Nüjje! is dedicated to this rare and fine specimen of our race.",
+      "-Trip Shrubb",
+    ],
+  },
   {
     date: "05.11.2026",
     title: "PeaceLand Records Launch",
@@ -160,6 +183,7 @@ const pressReleases = [
     image: "/mondrian%20grey%20scale.png",
     href: "/press/peaceland-records-launch",
     format: "Press Release",
+    lede: "PeaceLand Records launches with a simple belief: LISTEN FIRST.",
     text: "PeaceLand Records announces its launch as a small, artist-first independent label built around deep listening, physical culture, direct-to-fan relationships, and cultural exchange between California, Tokyo, and the global underground.",
     longText: [
       "PeaceLand Records announces its launch as a small, artist-first independent label built around deep listening, physical culture, direct-to-fan relationships, and cultural exchange between California, Tokyo, and the global underground.",
@@ -187,7 +211,7 @@ const releases = [
     artist: "Trip Shrubb",
     title: "NÜJJE!",
     format: "Album",
-    image: "/NÜJJE!_Cover_front_s.jpg",
+    image: "/nujje_cover.jpg",
     bandcamp: "https://peaceland.bandcamp.com/album/n-jje",
     stream: "https://go.mhe.fm/ts_njje",
     single: "https://go.mhe.fm/ts_leuwerhanning",
@@ -497,8 +521,8 @@ function Footer() {
   );
 }
 
-function PressReleasePage() {
-  const press = pressReleases[0];
+function PressReleasePage({ press }) {
+  const buyUrl = press.bandcamp || bandcampUrl;
 
   return (
     <main className="min-h-screen text-[#171717] selection:bg-black selection:text-white">
@@ -512,7 +536,7 @@ function PressReleasePage() {
             <p>{press.artist}</p>
 
             <a
-              href={bandcampUrl}
+              href={buyUrl}
               className="mt-5 inline-block border-2 border-black px-4 py-2 text-[14px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
             >
               bandcamp
@@ -531,12 +555,14 @@ function PressReleasePage() {
               {press.title}
             </h1>
 
-            <p className="mb-8 max-w-3xl text-[20px] leading-snug">
-              PeaceLand Records launches with a simple belief: LISTEN FIRST.
-            </p>
+            {press.lede && (
+              <p className="mb-8 max-w-3xl text-[20px] leading-snug">
+                {press.lede}
+              </p>
+            )}
 
             <div className="mb-8 w-full overflow-hidden bg-black/10">
-              <a href={bandcampUrl}>
+              <a href={buyUrl}>
                 <img
                   src={press.image}
                   alt={press.title}
@@ -578,29 +604,63 @@ function CatalogPage() {
       <div className="mx-auto max-w-[1180px] px-5 py-7">
         <Header />
 
-        <section
-          id="catalog"
-          className="mb-14 grid grid-cols-1 gap-8 border-b-2 border-black pb-14 md:grid-cols-3"
-        >
+        <section className="mb-10 grid grid-cols-1 gap-8 pb-8 md:grid-cols-3">
           <div className="text-[15px] font-bold leading-snug lowercase">
             <p>catalog</p>
-            <p>coming soon</p>
           </div>
 
-          <div className="text-[22px] leading-snug md:col-span-2">
+          <div className="text-[18px] leading-snug md:col-span-2">
             <p>
-              The catalog is being prepared. Future PeaceLand releases will live
-              here with catalog numbers, credits, notes, links, and physical
-              edition information.
+              PeaceLand Records releases: catalog numbers, credits, notes,
+              links, and physical edition information.
             </p>
-
-            <a
-              href={bandcampUrl}
-              className="mt-6 inline-block border-2 border-black px-4 py-2 text-[14px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
-            >
-              bandcamp
-            </a>
           </div>
+        </section>
+
+        <section
+          id="catalog"
+          className="mb-14 grid grid-cols-1 gap-x-8 gap-y-14 border-t-2 border-black pt-8 md:grid-cols-3"
+        >
+          {releases.map((release) => (
+            <article key={release.slug} className="text-[15px] leading-snug">
+              <a
+                href={release.bandcamp}
+                className="mb-3 block aspect-square w-full overflow-hidden bg-black/10"
+              >
+                <img
+                  src={release.image}
+                  alt={`${release.artist} – ${release.title}`}
+                  className="h-full w-full object-cover"
+                />
+              </a>
+
+              <p className="mb-2 tabular-nums">{release.date}</p>
+
+              <h2 className="mb-2 text-[18px] font-bold leading-tight">
+                <a
+                  href={release.bandcamp}
+                  className="underline decoration-transparent underline-offset-4 hover:decoration-current"
+                >
+                  {release.title}
+                </a>
+              </h2>
+
+              <p className="mb-3 text-[14px] uppercase tracking-[0.12em]">
+                {release.artist}
+              </p>
+
+              <div className="flex items-center justify-between border-t border-black/40 pt-3 text-[13px]">
+                <span>{release.format}</span>
+
+                <a
+                  href={release.bandcamp}
+                  className="border-2 border-black px-3 py-1 text-[13px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
+                >
+                  bandcamp
+                </a>
+              </div>
+            </article>
+          ))}
         </section>
 
         <Footer />
@@ -1121,8 +1181,10 @@ export default function App() {
     return <CatalogPage />;
   }
 
-  if (path === "/press/peaceland-records-launch") {
-    return <PressReleasePage />;
+  const press = pressReleases.find((entry) => entry.href === path);
+
+  if (press) {
+    return <PressReleasePage press={press} />;
   }
 
   if (path === "/radio") {
