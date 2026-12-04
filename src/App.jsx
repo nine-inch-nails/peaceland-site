@@ -64,13 +64,13 @@ const artists = [
 ];
 
 const pressReleases = [
-  // Journal entry: Trip Shrubb – NÜJJE!
+  // Journal entry: Trip Shrubb: NÜJJE!
   //   text     → short blurb shown on the homepage / journal grid
   //   lede     → optional one-line intro under the title on the entry page
   //   longText → the full entry; one string per paragraph
   {
     date: "11.06.2026",
-    title: "Trip Shrubb – NÜJJE!",
+    title: "Trip Shrubb: NÜJJE!",
     artist: "Trip Shrubb",
     image: "/nujje_cover.jpg",
     href: "/press/trip-shrubb-nujje",
