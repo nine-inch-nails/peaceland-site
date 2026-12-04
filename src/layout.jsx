@@ -1,5 +1,4 @@
 import React from "react";
-import { cartCount, useCart } from "./shop/cart.js";
 
 export const contactEmail = "peacelandrecords415@gmail.com";
 export const bandcampUrl = "https://peaceland.bandcamp.com/";
@@ -17,20 +16,6 @@ export function getNavHref(item) {
   if (item === "artists") return "/artists";
 
   return "/";
-}
-
-function CartLink() {
-  const count = cartCount(useCart());
-  if (count === 0) return null;
-
-  return (
-    <a
-      href="/cart"
-      className="underline decoration-transparent underline-offset-4 hover:decoration-current"
-    >
-      cart ({count})
-    </a>
-  );
 }
 
 export function Header() {
@@ -56,7 +41,6 @@ export function Header() {
               {item}
             </a>
           ))}
-          <CartLink />
         </nav>
       </div>
 
@@ -84,7 +68,6 @@ export function Header() {
             {item}
           </a>
         ))}
-        <CartLink />
       </nav>
     </header>
   );
@@ -120,7 +103,6 @@ export function Footer() {
               {item}
             </a>
           ))}
-          <CartLink />
         </nav>
       </div>
     </footer>
