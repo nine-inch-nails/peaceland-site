@@ -1,10 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-
-const contactEmail = "peacelandrecords415@gmail.com";
-const bandcampUrl = "https://peaceland.bandcamp.com/";
-const instagramUrl = "https://www.instagram.com/peacelandrecords/";
-
-const nav = ["journal", "catalog", "radio", "tv", "artists", "about"];
+import {
+  bandcampUrl,
+  contactEmail,
+  Footer,
+  Header,
+} from "./layout.jsx";
+import {
+  CartPage,
+  findProduct,
+  ProductPage,
+  ShopPage,
+  ThanksPage,
+} from "./shop/ShopPages.jsx";
 
 const tvVideoIds = [
   "KkZ2wcqZOYI",
@@ -340,6 +347,13 @@ const staticSearchItems = [
   },
   {
     type: "page",
+    title: "shop",
+    subtitle: "PeaceLand Records shop",
+    text: "Buy records, tapes, and physical editions direct from PeaceLand Records.",
+    href: "/shop",
+  },
+  {
+    type: "page",
     title: "radio",
     subtitle: "Radio Al Haara archive",
     text: "Mixes, record pulls, studio notes, live sessions, Radio Al Haara transmissions, and San Francisco dispatches.",
@@ -368,74 +382,8 @@ const staticSearchItems = [
   })),
 ];
 
-function getNavHref(item) {
-  if (item === "journal") return "/#journal";
-  if (item === "about") return "/#about";
-  if (item === "catalog") return "/catalog";
-  if (item === "radio") return "/radio";
-  if (item === "tv") return "/tv";
-  if (item === "artists") return "/artists";
-
-  return "/";
-}
-
 function normalize(value) {
   return value.toLowerCase().trim();
-}
-
-function Header() {
-  return (
-    <header className="mb-4">
-      <div className="mb-3 flex items-end justify-between gap-8">
-        <a
-          href="/"
-          className="text-[22px] font-bold leading-[0.9] tracking-tight"
-        >
-          PeaceLand
-          <br />
-          Records
-        </a>
-
-        <nav className="hidden gap-8 text-[15px] font-bold lowercase sm:flex">
-          {nav.map((item) => (
-            <a
-              key={item}
-              href={getNavHref(item)}
-              className="underline decoration-transparent underline-offset-4 hover:decoration-current"
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
-      </div>
-
-      <div className="relative mb-5 h-[210px] w-full overflow-hidden bg-black sm:h-[260px]">
-        <img
-          src="/mondrian-grid.png"
-          alt="PeaceLand Records banner"
-          className="h-full w-full object-cover opacity-80"
-        />
-
-        <div className="absolute inset-0 bg-white/10" />
-
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="banner-ink text-center leading-[0.9] tracking-tight" />
-        </div>
-      </div>
-
-      <nav className="mb-9 flex flex-wrap gap-x-7 gap-y-2 border-b-2 border-black pb-3 text-[15px] font-bold lowercase sm:hidden">
-        {nav.map((item) => (
-          <a
-            key={item}
-            href={getNavHref(item)}
-            className="underline decoration-transparent underline-offset-4 hover:decoration-current"
-          >
-            {item}
-          </a>
-        ))}
-      </nav>
-    </header>
-  );
 }
 
 function NewsletterSection() {
@@ -482,42 +430,6 @@ function NewsletterSection() {
         </form>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer
-      id="contact"
-      className="border-t-2 border-black py-5 text-[14px] lowercase"
-    >
-      <div className="flex flex-col justify-between gap-5 sm:flex-row">
-        <div>
-          <p className="font-bold">© PeaceLand Records</p>
-          <p>san francisco</p>
-        </div>
-
-        <nav className="flex flex-wrap gap-x-6 gap-y-2">
-          {["bandcamp", "instagram", "email"].map((item) => (
-            <a
-              key={item}
-              href={
-                item === "email"
-                  ? `mailto:${contactEmail}`
-                  : item === "bandcamp"
-                    ? bandcampUrl
-                    : item === "instagram"
-                      ? instagramUrl
-                      : "#"
-              }
-              className="underline decoration-transparent underline-offset-4 hover:decoration-current"
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
-      </div>
-    </footer>
   );
 }
 
@@ -1175,7 +1087,24 @@ function HomePage() {
 }
 
 export default function App() {
-  const path = window.location.pathname;
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+
+  if (path === "/shop") {
+    return <ShopPage />;
+  }
+
+  if (path === "/shop/thanks") {
+    return <ThanksPage />;
+  }
+
+  if (path.startsWith("/shop/")) {
+    const product = findProduct(path.slice("/shop/".length));
+    if (product) return <ProductPage product={product} />;
+  }
+
+  if (path === "/cart") {
+    return <CartPage />;
+  }
 
   if (path === "/catalog") {
     return <CatalogPage />;
