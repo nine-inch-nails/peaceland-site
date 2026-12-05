@@ -6,6 +6,7 @@ import {
   Header,
 } from "./layout.jsx";
 import { findProduct, ProductPage, ShopPage } from "./shop/ShopPages.jsx";
+import DanteEastPage from "./dante-east/DanteEastPage.jsx";
 
 const tvVideo = {
   title: "Gundagschmundag",
@@ -992,6 +993,14 @@ function HomePage() {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+
+  if (path === "/dante-east") {
+    return (
+      <DanteEastPage
+        artists={artists.filter((artist) => artist.name !== "Trip Shrubb")}
+      />
+    );
+  }
 
   if (path === "/shop") {
     return <ShopPage />;
