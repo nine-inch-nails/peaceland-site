@@ -71,6 +71,23 @@ const artists = [
 ];
 
 const pressReleases = [
+  {
+    date: "12.07.2026",
+    title: "The Killing of Dante East",
+    artist: "PeaceLand Records",
+    image: "/dante-east/skyline.jpg",
+    href: "/press/the-killing-of-dante-east",
+    link: { label: "enter dante east", href: "/dante-east" },
+    format: "Journal",
+    text: "PeaceLand is making a comic book: The Killing of Dante East, with a beat tape for every issue. The first drops arrive in early 2027.",
+    lede: "A comic book with a beat tape for every issue. Arriving early 2027.",
+    longText: [
+      "PeaceLand Records is working on its first comic book: The Killing of Dante East.",
+      "It’s a satire set in San Francisco. Dante East has the biggest album in the country and his eyes on the White House, and his latest drop is built to get inside your head and stay there. Not everyone is singing along: a resistance armed with spray cans, pirate radio, and records of their own is fighting to break the spell.",
+      "Every issue comes with its own beat tape, each one made by a different producer: Ohbliv (issue #01), Rnd1 (#02), Ahwlee (#03), Linafornia (#04), AshTreJinkins (#05), Lance Skiiiwalker (#06), and Swarvy (#07). The whole thing started with a mix: w0rmw00d’s Beats to Kill Dante East To Vol. 0.",
+      "Expect the first issue and beat tapes to start dropping in early 2027. Until then, the Dante East page has concept art, the story so far, and a few beats from the tapes. Sound on.",
+    ],
+  },
   // Journal entry: Trip Shrubb: NÜJJE!
   //   text     → short blurb shown on the homepage / journal grid
   //   lede     → optional one-line intro under the title on the entry page
@@ -399,7 +416,8 @@ function NewsletterSection() {
 }
 
 function PressReleasePage({ press }) {
-  const buyUrl = press.bandcamp || bandcampUrl;
+  const buyUrl = press.link ? press.link.href : press.bandcamp || bandcampUrl;
+  const buyLabel = press.link ? press.link.label : "bandcamp";
 
   return (
     <main className="min-h-screen text-[#171717] selection:bg-black selection:text-white">
@@ -416,7 +434,7 @@ function PressReleasePage({ press }) {
               href={buyUrl}
               className="mt-5 inline-block border-2 border-black px-4 py-2 text-[14px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
             >
-              bandcamp
+              {buyLabel}
             </a>
 
             <a
