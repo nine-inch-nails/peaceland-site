@@ -90,7 +90,17 @@ const volumeZero = {
 const newsletterAction =
   "https://buttondown.com/api/emails/embed-subscribe/peacelandrecords415";
 
-const playable = issues.filter((entry) => entry.track);
+// The order the beats play in, then it starts over. Use the names
+// from `issues` above. Any other issue with a track plays after these.
+const playOrder = ["Rnd1", "Linafornia", "Lance Skiiiwalker", "Swarvy"];
+
+const withTracks = issues.filter((entry) => entry.track);
+const playlist = [
+  ...playOrder
+    .map((name) => withTracks.find((entry) => entry.name === name))
+    .filter(Boolean),
+  ...withTracks.filter((entry) => !playOrder.includes(entry.name)),
+];
 
 function issueLabel(n) {
   return `Issue #${String(n).padStart(2, "0")}`;
@@ -119,10 +129,8 @@ export default function DanteEastPage() {
   const audioRef = useRef(null);
   const [entered, setEntered] = useState(false);
   const [playing, setPlaying] = useState(false);
-  // Start on a random issue's song each visit.
-  const [current, setCurrent] = useState(
-    () => playable[Math.floor(Math.random() * playable.length)],
-  );
+  // Every visit starts at the top of the play order.
+  const [current, setCurrent] = useState(playlist[0]);
   const playAfterSwitch = useRef(false);
 
   useEffect(() => {
@@ -140,7 +148,7 @@ export default function DanteEastPage() {
     };
   }, []);
 
-  // Try to start the loop as soon as the page opens. Most browsers
+  // Try to start the music as soon as the page opens. Most browsers
   // block sound until the visitor clicks, so the "enter" screen
   // starts it on click if this is refused.
   useEffect(() => {
@@ -174,6 +182,17 @@ export default function DanteEastPage() {
     else audio.pause();
   }
 
+  function playNext() {
+    const index = playlist.indexOf(current);
+    const next = playlist[(index + 1) % playlist.length];
+    if (next === current) {
+      play();
+      return;
+    }
+    playAfterSwitch.current = true;
+    setCurrent(next);
+  }
+
   function playIssue(entry) {
     if (entry === current) {
       toggleSound();
@@ -188,8 +207,8 @@ export default function DanteEastPage() {
       <audio
         ref={audioRef}
         src={current.track.src}
-        loop
         preload="auto"
+        onEnded={playNext}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
