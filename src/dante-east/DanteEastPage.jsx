@@ -50,6 +50,10 @@ const issues = [
     location: "Los Angeles, CA",
     image: "/linafornia.jpg",
     focus: "50% 38%",
+    track: {
+      title: "Belo Horizonte 83",
+      src: "/dante-east/linafornia-belo-horizonte-83.mp3",
+    },
   },
   {
     issue: 5,
@@ -110,7 +114,7 @@ export default function DanteEastPage() {
   const audioRef = useRef(null);
   const [entered, setEntered] = useState(false);
   const [playing, setPlaying] = useState(false);
-  // Start on a random issue's song each visit (only Rnd1's for now).
+  // Start on a random issue's song each visit.
   const [current, setCurrent] = useState(
     () => playable[Math.floor(Math.random() * playable.length)],
   );
@@ -199,7 +203,7 @@ export default function DanteEastPage() {
             <p className="mb-4 text-[12px] uppercase tracking-[0.3em] text-[#f1ecdc]/70">
               {comic.presenter}
             </p>
-            <h1 className="de-display de-flicker text-[clamp(44px,11vw,120px)] leading-[0.88] text-[#f1ecdc]">
+            <h1 className="de-display de-flicker text-[clamp(34px,8.5vw,104px)] leading-[0.92] text-[#f1ecdc]">
               {comic.title[0]}
               <br />
               <span className="text-[#3ccbc4]">{comic.title[1]}</span>
@@ -253,7 +257,7 @@ export default function DanteEastPage() {
           <p className="mb-3 text-[12px] uppercase tracking-[0.3em] text-[#f1ecdc]/80">
             {comic.kind}
           </p>
-          <h2 className="de-display text-[clamp(52px,12vw,168px)] leading-[0.86] text-[#f1ecdc] drop-shadow-[4px_4px_0_#0c0c0c]">
+          <h2 className="de-display text-[clamp(38px,9vw,124px)] leading-[0.9] text-[#f1ecdc] drop-shadow-[4px_4px_0_#0c0c0c]">
             {comic.title[0]}
             <br />
             {comic.title[1]}
@@ -273,7 +277,7 @@ export default function DanteEastPage() {
         </div>
 
         <div>
-          <p className="de-display de-outline text-[clamp(56px,9vw,120px)] leading-[0.9]">
+          <p className="de-display de-outline text-[clamp(48px,8vw,104px)] leading-[0.92]">
             Dante
             <br />
             East
@@ -285,14 +289,9 @@ export default function DanteEastPage() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <p className="de-display inline-block rotate-[-3deg] bg-[#b0246b] px-4 py-2 text-[28px] leading-none text-[#f1ecdc]">
-              Dante for Prez
-            </p>
-            <p className="de-display inline-block rotate-[2deg] border-2 border-[#3ccbc4] px-4 py-2 text-[22px] leading-none text-[#3ccbc4]">
-              Stream Track 8
-            </p>
-          </div>
+          <p className="de-marker mt-8 inline-block rotate-[-3deg] bg-[#b0246b] px-4 py-2 text-[26px] leading-none text-[#f1ecdc]">
+            Dante for Prez
+          </p>
         </div>
       </section>
 
@@ -324,7 +323,7 @@ export default function DanteEastPage() {
                   <p className="text-[11px] uppercase tracking-[0.2em] text-[#3ccbc4] group-hover:text-[#0c0c0c]">
                     Before issue #01
                   </p>
-                  <p className="de-display mt-3 text-[clamp(48px,6vw,72px)] leading-[0.85]">
+                  <p className="de-display mt-3 whitespace-nowrap text-[clamp(34px,4vw,52px)] leading-[0.9]">
                     Vol. 0
                   </p>
                 </div>
@@ -374,7 +373,7 @@ export default function DanteEastPage() {
                   <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#3ccbc4]">
                     {issueLabel(entry.issue)} beat tape
                   </p>
-                  <p className="de-display mt-1 text-[24px] leading-none">
+                  <p className="de-display mt-1 break-words text-[16px] leading-tight sm:text-[20px] lg:text-[22px]">
                     {entry.name}
                   </p>
                   <p className="mt-1 text-[12px] uppercase tracking-[0.15em] text-[#f1ecdc]/60">

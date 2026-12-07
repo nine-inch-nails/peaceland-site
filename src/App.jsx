@@ -44,6 +44,12 @@ const artists = [
     bio: "Killing Dante East",
   },
   {
+    name: "Ohbliv",
+    location: "Richmond, VA",
+    image: "ohbliv.jpg",
+    bio: "Killing Dante East",
+  },
+  {
     name: "Rnd1",
     location: "Tucson, AZ",
     image: "rnd1_cover.png",
