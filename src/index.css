@@ -40,8 +40,13 @@ img {
   font-display: swap;
 }
 
+/* Swap the title font here (font file + @font-face above). */
+.de-page {
+  --de-display-font: "Anton";
+}
+
 .de-display {
-  font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+  font-family: var(--de-display-font), Impact, "Arial Narrow", sans-serif;
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }

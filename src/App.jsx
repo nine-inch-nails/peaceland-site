@@ -40,7 +40,7 @@ const artists = [
   {
     name: "Linafornia",
     location: "Los Angeles, CA",
-    image: "linafornia_cover.png",
+    image: "linafornia.jpg",
     bio: "Killing Dante East",
   },
   {
@@ -188,7 +188,7 @@ const radioMixes = [
   },
   {
     date: "03.27.2026",
-    title: "Human Error: Beats to Kill Dante East To Vol. 1",
+    title: "Human Error: Beats to Kill Dante East To Vol. 0",
     artist: "w0rmw00d",
     url: "https://on.soundcloud.com/auMPoknfgEDaFSfcLC",
     image: "/ashtre-release.png",
@@ -995,11 +995,7 @@ export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
 
   if (path === "/dante-east") {
-    return (
-      <DanteEastPage
-        artists={artists.filter((artist) => artist.name !== "Trip Shrubb")}
-      />
-    );
+    return <DanteEastPage />;
   }
 
   if (path === "/shop") {
