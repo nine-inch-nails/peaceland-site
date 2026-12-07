@@ -4,35 +4,91 @@ import React, { useEffect, useRef, useState } from "react";
 // The Killing of Dante East: landing page (/dante-east)
 //
 // Edit the text below freely. Images and audio live in
-// public/dante-east/.
+// public/dante-east/ (and artist photos in public/).
 // ============================================================
 
 const comic = {
   title: ["The Killing", "of Dante East"],
   presenter: "PeaceLand Records presents",
   kind: "A comic book",
-  intro:
-    "The Killing of Dante East is a comic book from PeaceLand Records, set in San Francisco, with an original soundtrack by the PeaceLand roster.",
+  story: [
+    "Dante East has the biggest album in the country and his eyes on the White House. The campaign is the rollout. The rollout is the campaign. Every single is a stump speech, every hook a loyalty oath, and his latest drop isn’t built to chart. It’s built to get inside your head and stay there.",
+    "Not everyone is singing along. A ragtag resistance, armed with spray cans, pirate radio, and records of their own, is fighting to break the spell before the whole country presses play.",
+    "The Killing of Dante East is a satire about fame, power, and the music that moves us: a battle of good and evil, set in San Francisco.",
+  ],
   status: "Coming soon",
 };
 
-const theme = {
-  title: "Summoresht",
-  artist: "Rnd1",
-  src: "/dante-east/rnd1-summoresht.mp3",
-};
+// The seven beat tapes, one per issue, in order.
+// To give an issue its own song on the page, add
+//   track: { title: "Song title", src: "/dante-east/file.mp3" }
+// `focus` sets which part of the photo stays in the square crop.
+const issues = [
+  {
+    issue: 1,
+    name: "Ohbliv",
+    location: "Richmond, VA",
+    image: "/ohbliv.jpg",
+    focus: "60% 30%",
+  },
+  {
+    issue: 2,
+    name: "Rnd1",
+    location: "Tucson, AZ",
+    image: "/rnd1_cover.png",
+    track: { title: "Summoresht", src: "/dante-east/rnd1-summoresht.mp3" },
+  },
+  {
+    issue: 3,
+    name: "Ahwlee",
+    location: "Long Beach, CA",
+    image: "/ahwlee_final.png",
+  },
+  {
+    issue: 4,
+    name: "Linafornia",
+    location: "Los Angeles, CA",
+    image: "/linafornia.jpg",
+    focus: "50% 38%",
+    track: {
+      title: "Belo Horizonte 83",
+      src: "/dante-east/linafornia-belo-horizonte-83.mp3",
+    },
+  },
+  {
+    issue: 5,
+    name: "AshTreJinkins",
+    location: "Fresno, CA",
+    image: "/ashtrejinkins_cover.png",
+  },
+  {
+    issue: 6,
+    name: "Lance Skiiiwalker",
+    location: "Los Angeles, CA",
+    image: "/Lance Skiiiwalkerinsta.png",
+  },
+  {
+    issue: 7,
+    name: "Swarvy",
+    location: "Los Angeles, CA",
+    image: "/swarvy-image.jpg",
+  },
+];
 
-const mixtape = {
-  title: "Beats to Kill Dante East To Vol. 1",
+const volumeZero = {
+  title: "Beats to Kill Dante East To Vol. 0",
   by: "w0rmw00d",
+  note: "The mix that inspired the comic.",
   url: "https://on.soundcloud.com/auMPoknfgEDaFSfcLC",
 };
 
 const newsletterAction =
   "https://buttondown.com/api/emails/embed-subscribe/peacelandrecords415";
 
-function withSlash(path) {
-  return path.startsWith("/") ? path : `/${path}`;
+const playable = issues.filter((entry) => entry.track);
+
+function issueLabel(n) {
+  return `Issue #${String(n).padStart(2, "0")}`;
 }
 
 function SoundBars({ playing }) {
@@ -54,10 +110,22 @@ function SoundBars({ playing }) {
   );
 }
 
-export default function DanteEastPage({ artists }) {
+export default function DanteEastPage() {
   const audioRef = useRef(null);
   const [entered, setEntered] = useState(false);
   const [playing, setPlaying] = useState(false);
+  // Start on a random issue's song each visit.
+  const [current, setCurrent] = useState(
+    () => playable[Math.floor(Math.random() * playable.length)],
+  );
+  const playAfterSwitch = useRef(false);
+
+  useEffect(() => {
+    if (playAfterSwitch.current) {
+      playAfterSwitch.current = false;
+      play();
+    }
+  }, [current]);
 
   useEffect(() => {
     const previousTitle = document.title;
@@ -74,10 +142,7 @@ export default function DanteEastPage({ artists }) {
     const audio = audioRef.current;
     if (!audio) return;
     audio.volume = 0.8;
-    audio
-      .play()
-      .then(() => setPlaying(true))
-      .catch(() => {});
+    audio.play().catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -87,30 +152,37 @@ export default function DanteEastPage({ artists }) {
     };
   }, [entered]);
 
+  function play() {
+    const audio = audioRef.current;
+    if (audio) audio.play().catch(() => {});
+  }
+
   function enter() {
     setEntered(true);
-    const audio = audioRef.current;
-    if (audio && audio.paused) {
-      audio.play().then(() => setPlaying(true)).catch(() => {});
-    }
+    if (audioRef.current && audioRef.current.paused) play();
   }
 
   function toggleSound() {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) {
-      audio.play().then(() => setPlaying(true)).catch(() => {});
-    } else {
-      audio.pause();
-      setPlaying(false);
+    if (audio.paused) play();
+    else audio.pause();
+  }
+
+  function playIssue(entry) {
+    if (entry === current) {
+      toggleSound();
+      return;
     }
+    playAfterSwitch.current = true;
+    setCurrent(entry);
   }
 
   return (
     <div className="de-page de-grain min-h-screen overflow-x-hidden font-mono">
       <audio
         ref={audioRef}
-        src={theme.src}
+        src={current.track.src}
         loop
         preload="auto"
         onPlay={() => setPlaying(true)}
@@ -131,7 +203,7 @@ export default function DanteEastPage({ artists }) {
             <p className="mb-4 text-[12px] uppercase tracking-[0.3em] text-[#f1ecdc]/70">
               {comic.presenter}
             </p>
-            <h1 className="de-display de-flicker text-[clamp(44px,11vw,120px)] leading-[0.88] text-[#f1ecdc]">
+            <h1 className="de-display de-flicker text-[clamp(34px,8.5vw,104px)] leading-[0.92] text-[#f1ecdc]">
               {comic.title[0]}
               <br />
               <span className="text-[#3ccbc4]">{comic.title[1]}</span>
@@ -166,7 +238,7 @@ export default function DanteEastPage({ artists }) {
         >
           <SoundBars playing={playing} />
           <span className="hidden sm:inline">
-            {theme.artist} · {theme.title}
+            {current.name} · {current.track.title}
           </span>
           <span className="text-[#3ccbc4]">{playing ? "pause" : "play"}</span>
         </button>
@@ -185,7 +257,7 @@ export default function DanteEastPage({ artists }) {
           <p className="mb-3 text-[12px] uppercase tracking-[0.3em] text-[#f1ecdc]/80">
             {comic.kind}
           </p>
-          <h2 className="de-display text-[clamp(52px,12vw,168px)] leading-[0.86] text-[#f1ecdc] drop-shadow-[4px_4px_0_#0c0c0c]">
+          <h2 className="de-display text-[clamp(38px,9vw,124px)] leading-[0.9] text-[#f1ecdc] drop-shadow-[4px_4px_0_#0c0c0c]">
             {comic.title[0]}
             <br />
             {comic.title[1]}
@@ -205,76 +277,112 @@ export default function DanteEastPage({ artists }) {
         </div>
 
         <div>
-          <p className="de-display de-outline text-[clamp(56px,9vw,120px)] leading-[0.9]">
+          <p className="de-display de-outline text-[clamp(48px,8vw,104px)] leading-[0.92]">
             Dante
             <br />
             East
           </p>
 
-          <p className="mt-8 max-w-xl text-[17px] leading-relaxed text-[#f1ecdc]/90">
-            {comic.intro}
-          </p>
-
-          <div className="mt-8 inline-block rotate-[-3deg] bg-[#b0246b] px-4 py-2">
-            <p className="de-display text-[28px] leading-none text-[#f1ecdc]">
-              Dante for Prez
-            </p>
+          <div className="mt-8 max-w-xl space-y-5 text-[17px] leading-relaxed text-[#f1ecdc]/90">
+            {comic.story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
+
+          <p className="de-marker mt-8 inline-block rotate-[-3deg] bg-[#b0246b] px-4 py-2 text-[26px] leading-none text-[#f1ecdc]">
+            Dante for Prez
+          </p>
         </div>
       </section>
 
-      {/* ---------- soundtrack ---------- */}
+      {/* ---------- the beat tapes ---------- */}
       <section className="de-halftone border-y-2 border-[#f1ecdc]/15 py-20 md:py-28">
         <div className="mx-auto max-w-[1180px] px-5">
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <h3 className="de-display text-[clamp(44px,7vw,96px)] leading-[0.9]">
               The
               <br />
-              <span className="text-[#3ccbc4]">Soundtrack</span>
+              <span className="text-[#3ccbc4]">Beat Tapes</span>
             </h3>
             <p className="max-w-sm text-[15px] leading-relaxed text-[#f1ecdc]/80">
-              Original music for the comic, made by PeaceLand artists.
+              Every issue comes with its own beat tape, each one made by a
+              different producer.
             </p>
           </div>
 
-          <ul className="grid grid-cols-2 gap-5 sm:grid-cols-3">
-            {artists.map((artist, index) => (
-              <li key={artist.name} className="group">
-                <div
-                  className={`overflow-hidden border-2 border-[#f1ecdc]/20 bg-[#1a1a1a] transition group-hover:border-[#3ccbc4] ${
-                    index % 2 ? "rotate-[1deg]" : "rotate-[-1deg]"
-                  }`}
-                >
-                  <img
-                    src={withSlash(artist.image)}
-                    alt={artist.name}
-                    className="de-mono aspect-square w-full object-cover"
-                  />
+          <ol className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+            {/* Vol. 0: the inspiration mix */}
+            <li className="flex">
+              <a
+                href={volumeZero.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex w-full rotate-[-1deg] flex-col justify-between border-2 border-dashed border-[#3ccbc4] bg-[#0c0c0c] p-4 hover:bg-[#3ccbc4] hover:text-[#0c0c0c]"
+              >
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#3ccbc4] group-hover:text-[#0c0c0c]">
+                    Before issue #01
+                  </p>
+                  <p className="de-display mt-3 whitespace-nowrap text-[clamp(34px,4vw,52px)] leading-[0.9]">
+                    Vol. 0
+                  </p>
                 </div>
-                <p className="de-display mt-3 text-[24px] leading-none">
-                  {artist.name}
-                </p>
-                <p className="mt-1 text-[12px] uppercase tracking-[0.15em] text-[#f1ecdc]/60">
-                  {artist.location}
-                </p>
-              </li>
-            ))}
-          </ul>
+                <div className="mt-6">
+                  <p className="text-[20px] font-bold leading-none">
+                    {volumeZero.by}
+                  </p>
+                  <p className="mt-2 text-[13px] leading-snug opacity-80">
+                    {volumeZero.note} Beats to Kill Dante East To, on
+                    SoundCloud →
+                  </p>
+                </div>
+              </a>
+            </li>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-[#f1ecdc]/20 pt-6 text-[15px] sm:flex-row sm:items-center sm:justify-between">
-            <p>
-              <span className="text-[#f1ecdc]/60">Now playing: </span>
-              {theme.artist}, “{theme.title}”
-            </p>
-            <a
-              href={mixtape.url}
-              target="_blank"
-              rel="noreferrer"
-              className="self-start border-2 border-[#f1ecdc] px-4 py-2 text-[13px] font-bold uppercase tracking-[0.15em] hover:border-[#3ccbc4] hover:bg-[#3ccbc4] hover:text-[#0c0c0c]"
-            >
-              {mixtape.title} →
-            </a>
-          </div>
+            {issues.map((entry, index) => {
+              const isCurrent = entry === current;
+              return (
+                <li key={entry.issue} className="group">
+                  <div
+                    className={`relative overflow-hidden border-2 bg-[#1a1a1a] transition ${
+                      isCurrent ? "border-[#3ccbc4]" : "border-[#f1ecdc]/20"
+                    } group-hover:border-[#3ccbc4] ${
+                      index % 2 ? "rotate-[-1deg]" : "rotate-[1deg]"
+                    }`}
+                  >
+                    <img
+                      src={entry.image}
+                      alt={entry.name}
+                      className="de-mono aspect-square w-full object-cover"
+                      style={entry.focus ? { objectPosition: entry.focus } : undefined}
+                    />
+                    <p className="de-display absolute left-0 top-0 bg-[#0c0c0c] px-2 py-1 text-[15px] leading-none text-[#f1ecdc]">
+                      #{String(entry.issue).padStart(2, "0")}
+                    </p>
+                    {entry.track && (
+                      <button
+                        type="button"
+                        onClick={() => playIssue(entry)}
+                        className="absolute bottom-2 right-2 flex items-center gap-2 bg-[#0c0c0c]/85 px-2 py-1 text-[11px] font-bold uppercase tracking-[0.15em] text-[#3ccbc4] hover:bg-[#3ccbc4] hover:text-[#0c0c0c]"
+                      >
+                        <SoundBars playing={isCurrent && playing} />
+                        {isCurrent && playing ? "playing" : "play"}
+                      </button>
+                    )}
+                  </div>
+                  <p className="mt-3 text-[11px] uppercase tracking-[0.2em] text-[#3ccbc4]">
+                    {issueLabel(entry.issue)} beat tape
+                  </p>
+                  <p className="de-display mt-1 break-words text-[16px] leading-tight sm:text-[20px] lg:text-[22px]">
+                    {entry.name}
+                  </p>
+                  <p className="mt-1 text-[12px] uppercase tracking-[0.15em] text-[#f1ecdc]/60">
+                    {entry.location}
+                  </p>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
