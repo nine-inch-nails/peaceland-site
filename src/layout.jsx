@@ -4,10 +4,20 @@ export const contactEmail = "peacelandrecords415@gmail.com";
 export const bandcampUrl = "https://peaceland.bandcamp.com/";
 export const instagramUrl = "https://www.instagram.com/peacelandrecords/";
 
-export const nav = ["journal", "catalog", "shop", "radio", "tv", "artists", "about"];
+export const nav = [
+  "journal",
+  "dante east",
+  "catalog",
+  "shop",
+  "radio",
+  "tv",
+  "artists",
+  "about",
+];
 
 export function getNavHref(item) {
   if (item === "journal") return "/#journal";
+  if (item === "dante east") return "/dante-east";
   if (item === "about") return "/#about";
   if (item === "catalog") return "/catalog";
   if (item === "shop") return "/shop";
@@ -31,12 +41,12 @@ export function Header() {
           Records
         </a>
 
-        <nav className="hidden gap-6 text-[15px] md:gap-8 font-bold lowercase sm:flex">
+        <nav className="hidden gap-5 text-[15px] font-bold lowercase md:flex lg:gap-8">
           {nav.map((item) => (
             <a
               key={item}
               href={getNavHref(item)}
-              className="underline decoration-transparent underline-offset-4 hover:decoration-current"
+              className="whitespace-nowrap underline decoration-transparent underline-offset-4 hover:decoration-current"
             >
               {item}
             </a>
@@ -58,12 +68,12 @@ export function Header() {
         </div>
       </div>
 
-      <nav className="mb-9 flex flex-wrap gap-x-7 gap-y-2 border-b-2 border-black pb-3 text-[15px] font-bold lowercase sm:hidden">
+      <nav className="mb-9 flex flex-wrap gap-x-7 gap-y-2 border-b-2 border-black pb-3 text-[15px] font-bold lowercase md:hidden">
         {nav.map((item) => (
           <a
             key={item}
             href={getNavHref(item)}
-            className="underline decoration-transparent underline-offset-4 hover:decoration-current"
+            className="whitespace-nowrap underline decoration-transparent underline-offset-4 hover:decoration-current"
           >
             {item}
           </a>

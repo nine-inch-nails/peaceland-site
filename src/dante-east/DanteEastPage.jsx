@@ -66,12 +66,17 @@ const issues = [
     name: "Lance Skiiiwalker",
     location: "Los Angeles, CA",
     image: "/Lance Skiiiwalkerinsta.png",
+    track: {
+      title: "Untitled 8",
+      src: "/dante-east/lance-skiiiwalker-8.mp3",
+    },
   },
   {
     issue: 7,
     name: "Swarvy",
     location: "Los Angeles, CA",
     image: "/swarvy-image.jpg",
+    track: { title: "Untitled 21", src: "/dante-east/swarvy-21.mp3" },
   },
 ];
 
