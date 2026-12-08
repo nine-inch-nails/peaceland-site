@@ -317,7 +317,7 @@ const staticSearchItems = [
     type: "page",
     title: "about",
     subtitle: "about",
-    text: "PeaceLand Records gives singular artists a world around their music: narrative, design, physical releases, community, direct-to-fan relationships, live experiences, and cultural placement.",
+    text: "From San Antonio to the Bay, out of AI and tech and into creative work full time. PeaceLand is named for a Nujabes track. Artist-forward, always. Based in San Francisco.",
     href: "/#about",
   },
   {
@@ -993,17 +993,24 @@ function HomePage() {
 
           <div className="text-[18px] leading-snug md:col-span-2">
             <p>
-              PeaceLand Records gives singular artists a world around their
-              music: narrative, design, physical releases, community,
-              direct-to-fan relationships, live experiences, and cultural
-              placement.
+              I’m from San Antonio, Texas. I moved to the Bay to work in AI and
+              tech, and after OpenAI I left it all behind. I’d figured out that
+              what I really wanted was to do creative work full time.
             </p>
 
             <p className="mt-5">
-              The sound can move across beat music, ambient, left-field
-              electronic, jazz-adjacent music, sample culture, experimental pop,
-              quiet records, loud records, and any other form that feels human,
-              soulful, experimental, and intentional.
+              So I started PeaceLand. The name is an homage to “Peaceland,” my
+              favorite Nujabes track.
+            </p>
+
+            <p className="mt-5">
+              The goal is simple: don’t be shitty like the rest of the music
+              industry. Do the right thing. Artist-forward, always. Put out cool
+              shit, share cool shit. Rinse and repeat.
+            </p>
+
+            <p className="mt-5">
+              PeaceLand Records is based out of my home in San Francisco.
             </p>
           </div>
         </section>
