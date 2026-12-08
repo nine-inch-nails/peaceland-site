@@ -18,7 +18,7 @@ export const nav = [
 export function getNavHref(item) {
   if (item === "journal") return "/#journal";
   if (item === "dante east") return "/dante-east";
-  if (item === "about") return "/#about";
+  if (item === "about") return "/about";
   if (item === "catalog") return "/catalog";
   if (item === "shop") return "/shop";
   if (item === "radio") return "/radio";

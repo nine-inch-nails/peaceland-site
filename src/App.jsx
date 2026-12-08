@@ -70,6 +70,14 @@ const artists = [
   },
 ];
 
+// About page text: one string per paragraph.
+const aboutText = [
+  "I’m from San Antonio, Texas. I moved to the Bay to work in AI and tech, and after OpenAI I left it all behind. I’d figured out that what I really wanted was to do creative work full time.",
+  "So I started PeaceLand. The name is an homage to “Peaceland,” my favorite Nujabes track.",
+  "The goal is simple: don’t be shitty like the rest of the music industry. Do the right thing. Artist-forward, always. Put out cool shit, share cool shit. Rinse and repeat.",
+  "PeaceLand Records is based out of my home in San Francisco.",
+];
+
 const pressReleases = [
   {
     date: "12.07.2026",
@@ -318,7 +326,7 @@ const staticSearchItems = [
     title: "about",
     subtitle: "about",
     text: "From San Antonio to the Bay, out of AI and tech and into creative work full time. PeaceLand is named for a Nujabes track. Artist-forward, always. Based in San Francisco.",
-    href: "/#about",
+    href: "/about",
   },
   {
     type: "page",
@@ -487,6 +495,67 @@ function PressReleasePage({ press }) {
           </div>
         </article>
 
+        <Footer />
+      </div>
+    </main>
+  );
+}
+
+function AboutPage() {
+  return (
+    <main className="min-h-screen text-[#171717] selection:bg-black selection:text-white">
+      <div className="mx-auto max-w-[1180px] px-5 py-7">
+        <Header />
+
+        <article className="mb-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <aside className="text-[15px] leading-snug">
+            <p className="mb-4 font-bold lowercase">about</p>
+
+            <div className="w-full max-w-[360px] overflow-hidden bg-black/10">
+              <img
+                src="/about-founder.jpg"
+                alt="PeaceLand Records founder, eyes closed, throwing up a peace sign"
+                className="w-full object-cover"
+              />
+            </div>
+
+            <p className="mt-3 text-[13px] lowercase opacity-70">
+              founder, PeaceLand Records
+            </p>
+          </aside>
+
+          <div className="md:col-span-2">
+            <h1 className="mb-6 text-[28px] font-bold leading-tight sm:text-[34px]">
+              PeaceLand Records
+            </h1>
+
+            <div className="max-w-3xl space-y-5 text-[20px] leading-snug">
+              {aboutText.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+              <p className="pt-2">
+                peace.
+                <br />
+                -w0rmw00d
+              </p>
+            </div>
+
+            <div className="mt-10 border-t-2 border-black pt-5 text-[15px] leading-snug">
+              <p className="font-bold">PeaceLand Records</p>
+              <p>San Francisco</p>
+              <p>
+                <a
+                  href={`mailto:${contactEmail}`}
+                  className="underline underline-offset-4"
+                >
+                  {contactEmail}
+                </a>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <NewsletterSection />
         <Footer />
       </div>
     </main>
@@ -992,26 +1061,14 @@ function HomePage() {
           </div>
 
           <div className="text-[18px] leading-snug md:col-span-2">
-            <p>
-              I’m from San Antonio, Texas. I moved to the Bay to work in AI and
-              tech, and after OpenAI I left it all behind. I’d figured out that
-              what I really wanted was to do creative work full time.
-            </p>
+            <p>{aboutText[0]}</p>
 
-            <p className="mt-5">
-              So I started PeaceLand. The name is an homage to “Peaceland,” my
-              favorite Nujabes track.
-            </p>
-
-            <p className="mt-5">
-              The goal is simple: don’t be shitty like the rest of the music
-              industry. Do the right thing. Artist-forward, always. Put out cool
-              shit, share cool shit. Rinse and repeat.
-            </p>
-
-            <p className="mt-5">
-              PeaceLand Records is based out of my home in San Francisco.
-            </p>
+            <a
+              href="/about"
+              className="mt-5 inline-block border-2 border-black px-4 py-2 text-[14px] font-bold lowercase hover:bg-black hover:text-[#eeeeea]"
+            >
+              read more
+            </a>
           </div>
         </section>
 
@@ -1024,6 +1081,10 @@ function HomePage() {
 
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
+
+  if (path === "/about") {
+    return <AboutPage />;
+  }
 
   if (path === "/dante-east") {
     return <DanteEastPage />;
