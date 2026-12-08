@@ -87,7 +87,7 @@ const aboutLink = (label, href) =>
 const aboutText = [
   "Hi. I’m Justin. I go by w0rmw00d.",
   "I’m from San Antonio, Texas. I moved to the Bay to work in AI and tech. I love music, and after OpenAI I finally figured out that I wanted to be doing something with music and creative spaces. So I left tech behind.",
-  "So I started PeaceLand Records. The name is an homage to “Peaceland,” my favorite Nujabes track.",
+  "I started PeaceLand Records. The name is an homage to “Peaceland,” my favorite Nujabes track.",
   "The goal is simple: don’t be shitty like the rest of the music industry. Do the right thing. Artist-forward, always. Put out cool shit, share cool shit. Rinse and repeat.",
   <>
     When I’m not doing PeaceLand, I write comics. One of them,{" "}
