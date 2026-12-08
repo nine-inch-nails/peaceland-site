@@ -70,11 +70,32 @@ const artists = [
   },
 ];
 
-// About page text: one string per paragraph.
+// About page text: one entry per paragraph.
+// Radio links: paste the station URLs here.
+const radioAlharaUrl = "https://radioalhara.net";
+const glouRadioUrl = "";
+
+const aboutLink = (label, href) =>
+  href ? (
+    <a href={href} target={href.startsWith("/") ? undefined : "_blank"} rel="noreferrer" className="underline underline-offset-4 hover:opacity-60">
+      {label}
+    </a>
+  ) : (
+    label
+  );
+
 const aboutText = [
-  "I’m from San Antonio, Texas. I moved to the Bay to work in AI and tech, and after OpenAI I left it all behind. I’d figured out that what I really wanted was to do creative work full time.",
-  "So I started PeaceLand. The name is an homage to “Peaceland,” my favorite Nujabes track.",
+  "Hi. I’m Justin. I go by w0rmw00d.",
+  "I’m from San Antonio, Texas. I moved to the Bay to work in AI and tech. I love music, and after OpenAI I finally figured out that I wanted to be doing something with music and creative spaces. So I left tech behind.",
+  "So I started PeaceLand Records. The name is an homage to “Peaceland,” my favorite Nujabes track.",
   "The goal is simple: don’t be shitty like the rest of the music industry. Do the right thing. Artist-forward, always. Put out cool shit, share cool shit. Rinse and repeat.",
+  <>
+    When I’m not doing PeaceLand, I write comics. One of them,{" "}
+    {aboutLink("The Killing of Dante East", "/dante-east")}, will be released very soon with music we’ll put out.
+  </>,
+  <>
+    I also DJ on {aboutLink("Radio Alhara", radioAlharaUrl)} and {aboutLink("Glou Radio", glouRadioUrl)}.
+  </>,
   "PeaceLand Records is based out of my home in San Francisco.",
 ];
 
@@ -530,8 +551,8 @@ function AboutPage() {
             </h1>
 
             <div className="max-w-3xl space-y-5 text-[20px] leading-snug">
-              {aboutText.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {aboutText.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
               ))}
               <p className="pt-2">
                 peace.
@@ -1061,7 +1082,9 @@ function HomePage() {
           </div>
 
           <div className="text-[18px] leading-snug md:col-span-2">
-            <p>{aboutText[0]}</p>
+            <p>
+              {aboutText[0]} {aboutText[1]}
+            </p>
 
             <a
               href="/about"
