@@ -72,8 +72,8 @@ const artists = [
 
 // About page text: one entry per paragraph.
 // Radio links: paste the station URLs here.
-const radioAlharaUrl = "https://radioalhara.net";
-const glouRadioUrl = "";
+const radioAlharaUrl = "https://radioalhara.net/";
+const glouRadioUrl = "https://xn--glu-radi-64ag.com/";
 
 const aboutLink = (label, href) =>
   href ? (
@@ -94,7 +94,7 @@ const aboutText = [
     {aboutLink("The Killing of Dante East", "/dante-east")}, will be released very soon with music we’ll put out.
   </>,
   <>
-    I also DJ on {aboutLink("Radio Alhara", radioAlharaUrl)} and {aboutLink("Glou Radio", glouRadioUrl)}.
+    I also DJ on {aboutLink("Radio Alhara", radioAlharaUrl)} and {aboutLink("Glou Radio", glouRadioUrl)} every last Wednesday of the month.
   </>,
   "PeaceLand Records is based out of my home in San Francisco.",
 ];
