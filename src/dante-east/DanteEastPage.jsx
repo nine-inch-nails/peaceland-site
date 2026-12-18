@@ -30,6 +30,7 @@ const issues = [
     location: "Richmond, VA",
     image: "/ohbliv.jpg",
     focus: "60% 30%",
+    track: { title: "Joneses", src: "/dante-east/ohbliv-joneses.mp3" },
   },
   {
     issue: 2,
@@ -92,7 +93,13 @@ const newsletterAction =
 
 // The order the beats play in, then it starts over. Use the names
 // from `issues` above. Any other issue with a track plays after these.
-const playOrder = ["Rnd1", "Linafornia", "Lance Skiiiwalker", "Swarvy"];
+const playOrder = [
+  "Rnd1",
+  "Linafornia",
+  "Lance Skiiiwalker",
+  "Swarvy",
+  "Ohbliv",
+];
 
 const withTracks = issues.filter((entry) => entry.track);
 const playlist = [
